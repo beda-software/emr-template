@@ -1,13 +1,13 @@
 services:
   database:
-    image: "postgres:18"
+    image: "postgres:19"
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: devbox
 
   devbox:
-    image: healthsamurai/aidboxone:stable
+    image: healthsamurai/aidboxone:2611
     depends_on:
       database:
         condition: service_started
@@ -89,7 +89,7 @@ services:
       - ./resources:/app/resources
 
   sdc:
-    image: bedasoftware/fhir-sdc:2.4.2
+    image: bedasoftware/fhir-sdc:3.1.0
     depends_on:
       devbox-healthcheck:
         condition: service_healthy
